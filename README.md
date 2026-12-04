@@ -61,3 +61,20 @@ flowchart LR
 The follow-up has 90 calibration observations (20 reused), 540 fresh validation attempts, 1,330 new training runs and 7.5 million logical updates. The earlier 120-run setting study remains available as supporting exploratory evidence. Unfinished learning times remain unknown; capped times are identified separately.
 
 This is a public snapshot released on 22 October 2026, not a claim that its initial public commit predates the experiments. Original delivery records are retained; [provenance](PROVENANCE.md) explains their scope. No dashboard or model-serving deployment is required.
+
+## Follow-up in progress: PINN restarts under a fixed GPU budget
+
+The same question, asked for physics-informed neural networks (PINNs) solving 1D advection, for a poster at the 1st National Conference on CFD, NIT Goa (23–24 December 2026). PINN failures are often seed-dependent "stuck" runs, so restarts may help here even though one long run won for grokking. It adds a GPU timing arm (k runs trained as one vectorised ensemble) and a delayed-generalisation check.
+
+| Where to look | Contents |
+|---|---|
+| [Protocol](docs/PINN_PROTOCOL.md) · [Settings](configs/pinn_study.json) | Fixed design, outcomes and analysis, written before any study run |
+| [Code](pinn/) | PDEs and references, vectorised PINN ensemble, resumable stages, statistics |
+| [Colab notebook](notebooks/run_on_colab.ipynb) | Runs every stage on a free T4 GPU, saving to Google Drive |
+| [Tests](tests/test_pinn.py) · [Pipeline test](tests/test_pinn_pipeline.py) | Exact-solution, batching, resume, freeze and end-to-end checks |
+
+```powershell
+python -m pinn.study smoke        # 1-minute check
+python -m pinn.study explore      # then: choose --write, calibrate, freeze, validate, grok, benchmark
+python -m pinn.analysis --out output/pinn
+```
