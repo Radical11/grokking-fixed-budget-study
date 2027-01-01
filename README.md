@@ -82,3 +82,7 @@ python -m pinn.study smoke        # 1-minute check
 python -m pinn.study explore      # then: choose --write, calibrate, freeze, validate, grok, benchmark
 python -m pinn.analysis --out output/pinn
 ```
+
+## Licence
+
+Code is under the [MIT licence](LICENSE). Data, documents and figures are under [CC BY 4.0](LICENSE-CONTENT.md). Files from other people keep their own licences.
