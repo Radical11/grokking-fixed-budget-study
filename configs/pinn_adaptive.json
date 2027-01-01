@@ -1,0 +1,45 @@
+{
+  "version": "pinn-adaptive-v1",
+  "note": "Self-adaptive loss weights on two equations with concurrent equal-weight controls, specified on 31 Dec 2026 before any run listed here. See docs/PINN_ADAPTIVE.md. Long runs only, constant learning rate. Everything not listed here is taken from configs/pinn_study.json.",
+  "data_subdir": "adaptive",
+  "seed_floor": 3000000,
+  "seed_ceiling": 4000000,
+  "stages": {
+    "adv_ctl": {
+      "pde": "advection", "param": "beta", "optimizer": "adam",
+      "values": [30], "cap": 200000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 3000000
+    },
+    "rea_ctl": {
+      "pde": "reaction", "param": "rho", "optimizer": "adam",
+      "values": [6], "cap": 200000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 3010000
+    },
+    "adv_sa": {
+      "pde": "advection", "param": "sa_lr", "optimizer": "adam",
+      "fixed": {"beta": 30, "loss_weighting": "self_adaptive", "sa_betas": [0.9, 0.999], "sa_eps": 1e-7, "sa_log_every": 1000},
+      "values": [0.1, 0.005], "cap": 200000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 3020000
+    },
+    "rea_sa": {
+      "pde": "reaction", "param": "sa_lr", "optimizer": "adam",
+      "fixed": {"rho": 6, "loss_weighting": "self_adaptive", "sa_betas": [0.9, 0.999], "sa_eps": 1e-7, "sa_log_every": 1000},
+      "values": [0.1, 0.005], "cap": 200000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 3030000
+    }
+  },
+  "lbfgs_members_per_batch": 5,
+  "adam_chunk": 5000,
+  "thresholds": [0.01, 0.02, 0.05, 0.1],
+  "analysis": {
+    "budget": 200000,
+    "primary_sa_lr": 0.1,
+    "primary_threshold": {"advection": 0.01, "reaction": 0.1},
+    "primary_level": 0.9875,
+    "bootstrap_reps": 2000,
+    "shape_reps": 200,
+    "pilot_size": 30,
+    "pilot_reps": 300,
+    "seed": 20261231
+  }
+}

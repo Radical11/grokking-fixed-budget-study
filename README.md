@@ -1,5 +1,7 @@
 # Grokking under a fixed budget
 
+> **About the name.** This repository began as a study of *grokking* (delayed generalization) under a fixed training budget. It now also holds a second study that asks the same question of physics-informed neural networks (PINNs): one long run, or several short restarts? The PINN study is on the [`pinn-study`](https://github.com/Radical11/grokking-fixed-budget-study/tree/pinn-study) branch, in `pinn/`, `configs/pinn_*.json` and `docs/PINN_*.md`. The name is kept so that existing links still work.
+
 **Question:** with the same total number of training steps, is one long run more likely to generalize than several independent shorter runs?
 
 This public research snapshot contains the implementation, recorded experiments, statistical analysis and submission materials for a BAMAT207 Probability and Statistics project. The dataset is generated in Python: all 961 ordered pairs for `(a + b) mod 31`.
@@ -62,12 +64,14 @@ The follow-up has 90 calibration observations (20 reused), 540 fresh validation 
 
 This is a public snapshot released on 22 October 2026, not a claim that its initial public commit predates the experiments. Original delivery records are retained; [provenance](PROVENANCE.md) explains their scope. No dashboard or model-serving deployment is required.
 
-## Follow-up in progress: PINN restarts under a fixed GPU budget
+## Second study: PINN restarts under a fixed budget
 
-The same question, asked for physics-informed neural networks (PINNs) solving 1D advection, for a poster at the 1st National Conference on CFD, NIT Goa (23–24 December 2026). PINN failures are often seed-dependent "stuck" runs, so restarts may help here even though one long run won for grokking. It adds a GPU timing arm (k runs trained as one vectorised ensemble) and a delayed-generalisation check.
+The same question, asked for physics-informed neural networks (PINNs). It began with 1D advection, for a poster at the 1st National Conference on CFD, NIT Goa, and now covers more equations and training setups. PINN failures are often seed-dependent "stuck" runs, so restarts may help here even though one long run won for grokking. It adds a GPU timing arm (k runs trained as one vectorised ensemble) and a delayed-generalisation check.
 
 | Where to look | Contents |
 |---|---|
+| **[Timeline](docs/PINN_TIMELINE.md)** | Which results were planned before the runs, which are exploratory, and how that can be checked |
+| [Self-adaptive weights](docs/PINN_ADAPTIVE.md) | Protocol of the newest experiment, not yet run |
 | [Protocol](docs/PINN_PROTOCOL.md) · [Settings](configs/pinn_study.json) | Fixed design, outcomes and analysis, written before any study run |
 | [Code](pinn/) | PDEs and references, vectorised PINN ensemble, resumable stages, statistics |
 | [Colab notebook](notebooks/run_on_colab.ipynb) | Runs every stage on a free T4 GPU, saving to Google Drive |

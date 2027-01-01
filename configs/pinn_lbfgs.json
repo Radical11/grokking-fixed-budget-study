@@ -1,0 +1,42 @@
+{
+  "version": "pinn-lbfgs-v1",
+  "note": "Adam -> L-BFGS follow-up, specified on 10 Dec 2026 after the first addendum's results were known. See docs/PINN_LBFGS.md. Everything not listed here is taken from configs/pinn_study.json.",
+  "beta": 20,
+  "adam_steps": 1000,
+  "lbfgs": {
+    "lr": 1.0,
+    "history_size": 100,
+    "line_search_fn": "strong_wolfe",
+    "tolerance_grad": 0.0,
+    "tolerance_change": 0.0
+  },
+  "batch_evals": 60000,
+  "stages": {
+    "pilot": {
+      "cap": 20000,
+      "runs_per_split": 10,
+      "seed_start": 900000
+    },
+    "lbfgs": {
+      "budget": 8000,
+      "policies": [
+        1,
+        2,
+        4
+      ],
+      "attempts_per_cell": 30,
+      "seed_start": 910000
+    },
+    "lbfgs7200": {
+      "budget": 7200,
+      "policies": [
+        1,
+        2,
+        4
+      ],
+      "attempts_per_cell": 30,
+      "seed_start": 920000
+    }
+  },
+  "budget_note": "lbfgs: B=8,000 from the budget rule in docs/PINN_LBFGS.md (pilot success by 5,000 was 30/30). lbfgs7200: second budget added after the pilot, chosen so that k=4 runs (1,800 evaluations) fall inside the pilot's success window (1,700-2,900)."
+}

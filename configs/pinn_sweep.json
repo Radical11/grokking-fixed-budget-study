@@ -1,0 +1,46 @@
+{
+  "version": "pinn-sweep-v1",
+  "note": "Exploratory difficulty sweep specified on 11 Dec 2026, after the restart study, its addenda and the L-BFGS follow-up were known. See docs/PINN_SWEEP.md. Long runs only (one per seed, constant learning rate), so any restart policy can be evaluated from the completion curve (prefix property). Everything not listed here is taken from configs/pinn_study.json.",
+  "stages": {
+    "adv_adam": {
+      "pde": "advection", "param": "beta", "optimizer": "adam",
+      "values": [5, 7.5, 10, 12.5, 15, 17.5, 20, 25, 30, 35, 40, 50],
+      "caps": [60000, 60000, 60000, 60000, 60000, 60000, 60000, 60000, 100000, 100000, 100000, 100000],
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 1000000
+    },
+    "rea_adam": {
+      "pde": "reaction", "param": "rho", "optimizer": "adam",
+      "values": [1, 2, 3, 4, 5, 6, 8], "cap": 60000,
+      "runs_per_split": 20, "n_collocation": 1000, "seed_start": 1100000
+    },
+    "wav_adam": {
+      "pde": "wave", "param": "c", "optimizer": "adam",
+      "values": [0.5, 1, 1.5, 2], "cap": 40000,
+      "runs_per_split": 15, "n_collocation": 2000, "seed_start": 1200000
+    },
+    "hel_adam": {
+      "pde": "helmholtz", "param": "a2", "optimizer": "adam",
+      "values": [1, 2, 3, 4], "cap": 40000,
+      "runs_per_split": 15, "n_collocation": 2000, "seed_start": 1300000
+    },
+    "adv_lbfgs_hi": {
+      "pde": "advection", "param": "beta", "optimizer": "lbfgs",
+      "values": [30, 40], "cap": 20000,
+      "runs_per_split": 20, "n_collocation": 1000, "seed_start": 1400000
+    },
+    "adv_lbfgs_lo": {
+      "pde": "advection", "param": "beta", "optimizer": "lbfgs",
+      "values": [10, 15, 25], "cap": 20000,
+      "runs_per_split": 20, "n_collocation": 1000, "seed_start": 1500000
+    },
+    "rea_lbfgs": {
+      "pde": "reaction", "param": "rho", "optimizer": "lbfgs",
+      "values": [3, 5, 7], "cap": 20000,
+      "runs_per_split": 20, "n_collocation": 1000, "seed_start": 1600000
+    }
+  },
+  "lbfgs_members_per_batch": 5,
+  "adam_chunk": 5000,
+  "thresholds": [0.01, 0.02, 0.05, 0.1],
+  "policy_budgets_note": "Restart policies k in {1, 2, 4} are evaluated at every budget on the evaluation grid from the Kaplan-Meier completion curve, F_k(B) = 1 - (1 - F(B/k))^k."
+}

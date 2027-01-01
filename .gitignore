@@ -8,3 +8,5 @@ tmp/
 .pytest_cache/
 .chart-data-*/
 data/paper_v2/.pipeline.lock
+# Kaggle bundles and raw downloads (the run data is archived separately)
+output/pinn/kaggle_*/

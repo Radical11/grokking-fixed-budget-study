@@ -59,7 +59,11 @@ def figure(out, name, draw, size=(7.6, 4.6)):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
+    from matplotlib.ticker import FuncFormatter
     fig = draw(plt, size)
+    for ax in fig.axes:  # "10k" instead of crowded "10000" on update axes
+        if 'updates' in ax.get_xlabel().lower():
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v / 1000:g}k' if v else '0'))
     fig.tight_layout()
     for ext in ('png', 'pdf'):
         fig.savefig(out / f'{name}.{ext}', dpi=300)

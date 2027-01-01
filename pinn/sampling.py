@@ -24,6 +24,15 @@ def sample_points(problem, split_seed, n_collocation, n_initial, n_boundary, n_t
                 boundary_t=boundary_t, test=test)
 
 
+def resampled_collocation(problem, split_seed, n_collocation, epoch):
+    """Collocation points of resampling epoch `epoch`: epoch 0 is the split's fixed set, so the first
+    epoch of a resampled run sees exactly the points of a fixed run; later epochs use their own
+    stream of the split seed (deterministic, independent of init seeds)."""
+    lo, hi = np.array(problem.lower), np.array(problem.upper)
+    seed = [int(split_seed), STREAMS['collocation']] + ([int(epoch)] if epoch else [])
+    return lo + (hi - lo) * np.random.default_rng(seed).random((n_collocation, 2))
+
+
 def reference_points(problem, nx=129, nt=51):
     """Flattened (x, t) evaluation grid and reference values."""
     x, t, U = problem.reference(nx, nt)

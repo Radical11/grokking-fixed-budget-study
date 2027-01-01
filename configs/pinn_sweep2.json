@@ -1,0 +1,109 @@
+{
+  "version": "pinn-sweep-v2",
+  "note": "Second exploratory sweep, specified on 12 Dec 2026 after the first sweep's results were seen (docs/PINN_SWEEP2.md). Part 1 zooms into the difficulty ranges where single-run success fell from all to none, with longer caps. Part 2 varies one training choice at a time at advection beta = 20. Long runs only; every learning-rate schedule here depends on the step only, so restart policies are evaluated from the completion curve as in the first sweep. Everything not listed is taken from configs/pinn_study.json (and configs/pinn_lbfgs.json for L-BFGS).",
+  "data_subdir": "sweep2",
+  "seed_floor": 2000000,
+  "seed_ceiling": 3000000,
+  "stages": {
+    "adv_zoom": {
+      "pde": "advection", "param": "beta", "optimizer": "adam",
+      "values": [22.5, 25, 27.5, 30, 32.5, 35],
+      "caps": [120000, 150000, 200000, 200000, 250000, 250000],
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2000000
+    },
+    "rea_zoom": {
+      "pde": "reaction", "param": "rho", "optimizer": "adam",
+      "values": [3.5, 4, 4.5, 5, 6],
+      "caps": [120000, 150000, 200000, 200000, 200000],
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2100000
+    },
+    "rea_splits": {
+      "pde": "reaction", "param": "rho", "optimizer": "adam",
+      "values": [6], "cap": 100000,
+      "split_seeds": [20261301, 20261302, 20261303, 20261304, 20261305, 20261306, 20261307, 20261308, 20261309, 20261310],
+      "runs_per_split": 9, "n_collocation": 1000, "seed_start": 2150000
+    },
+    "hel_zoom": {
+      "pde": "helmholtz", "param": "a2", "optimizer": "adam",
+      "values": [2.5, 3], "cap": 100000,
+      "runs_per_split": 15, "n_collocation": 2000, "seed_start": 2200000
+    },
+    "rob_width": {
+      "pde": "advection", "param": "width", "optimizer": "adam", "fixed": {"beta": 20},
+      "values": [25, 100, 200], "cap": 60000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2300000
+    },
+    "rob_depth": {
+      "pde": "advection", "param": "depth", "optimizer": "adam", "fixed": {"beta": 20},
+      "values": [2, 6, 8], "cap": 60000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2310000
+    },
+    "rob_lr": {
+      "pde": "advection", "param": "learning_rate", "optimizer": "adam", "fixed": {"beta": 20},
+      "values": [0.0003, 0.003], "cap": 60000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2320000
+    },
+    "rob_decay": {
+      "pde": "advection", "param": "lr_decay_every", "optimizer": "adam",
+      "fixed": {"beta": 20, "lr_schedule": "exponential", "lr_decay_rate": 0.9},
+      "values": [1000, 2000, 5000], "cap": 60000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2330000
+    },
+    "rob_points": {
+      "pde": "advection", "param": "n_collocation", "optimizer": "adam", "fixed": {"beta": 20},
+      "values": [250, 4000], "cap": 60000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2340000
+    },
+    "rob_resample": {
+      "pde": "advection", "param": "resample_every", "optimizer": "adam", "fixed": {"beta": 20},
+      "values": [1, 1000], "cap": 60000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2350000
+    },
+    "rob_splits": {
+      "pde": "advection", "param": "beta", "optimizer": "adam",
+      "values": [20], "cap": 60000,
+      "split_seeds": [20261301, 20261302, 20261303, 20261304, 20261305, 20261306, 20261307, 20261308, 20261309, 20261310],
+      "runs_per_split": 9, "n_collocation": 1000, "seed_start": 2360000
+    },
+    "rob_fp64": {
+      "pde": "advection", "param": "beta", "optimizer": "adam", "fixed": {"dtype": "float64"},
+      "values": [20], "cap": 60000,
+      "runs_per_split": 30, "n_collocation": 1000, "seed_start": 2370000
+    },
+    "lb_switch": {
+      "pde": "advection", "param": "adam_steps", "optimizer": "lbfgs", "fixed": {"beta": 20},
+      "values": [100, 300, 1000, 3000], "cap": 20000,
+      "runs_per_split": 15, "n_collocation": 1000, "seed_start": 2400000
+    },
+    "lb_zoom": {
+      "pde": "advection", "param": "beta", "optimizer": "lbfgs",
+      "values": [35, 50], "cap": 20000,
+      "runs_per_split": 15, "n_collocation": 1000, "seed_start": 2410000
+    },
+    "lb_zoom_rea": {
+      "pde": "reaction", "param": "rho", "optimizer": "lbfgs",
+      "values": [4], "cap": 20000,
+      "runs_per_split": 15, "n_collocation": 1000, "seed_start": 2420000
+    },
+    "lb_fp64": {
+      "pde": "advection", "param": "beta", "optimizer": "lbfgs", "fixed": {"dtype": "float64"},
+      "values": [30, 40], "cap": 20000,
+      "runs_per_split": 20, "n_collocation": 1000, "seed_start": 2430000
+    },
+    "lb_fp64_rea": {
+      "pde": "reaction", "param": "rho", "optimizer": "lbfgs", "fixed": {"dtype": "float64"},
+      "values": [5], "cap": 20000,
+      "runs_per_split": 20, "n_collocation": 1000, "seed_start": 2440000
+    }
+  },
+  "lbfgs_members_per_batch": 5,
+  "adam_chunk": 5000,
+  "thresholds": [0.01, 0.02, 0.05, 0.1],
+  "kernels": {
+    "gpu-a": ["adv_zoom", "hel_zoom"],
+    "gpu-b": ["rea_zoom", "rea_splits"],
+    "gpu-c": ["rob_width", "rob_depth", "rob_lr", "rob_decay", "rob_points", "rob_resample", "rob_splits", "rob_fp64"],
+    "cpu-a": ["lb_switch", "lb_zoom", "lb_zoom_rea"],
+    "cpu-b": ["lb_fp64", "lb_fp64_rea"]
+  }
+}

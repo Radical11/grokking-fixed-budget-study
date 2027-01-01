@@ -1,0 +1,34 @@
+{
+  "version": "pinn-addendum-v1",
+  "note": "Exploratory follow-up experiments specified on 9 Dec 2026 after the validation results were known. See docs/PINN_ADDENDUM.md. Everything not listed here is taken from configs/pinn_study.json.",
+  "beta": 20,
+  "stages": {
+    "decay": {
+      "pde": "advection",
+      "lr_schedule": "cosine",
+      "budget": 20000,
+      "policies": [1, 2, 4],
+      "attempts_per_cell": 30,
+      "seed_start": 700000
+    },
+    "budget40k": {
+      "pde": "advection",
+      "lr_schedule": "constant",
+      "budget": 40000,
+      "policies": [1, 2, 4],
+      "attempts_per_cell": 30,
+      "seed_start": 800000
+    },
+    "burgers": {
+      "pde": "burgers",
+      "nu": 0.0031830988618379067,
+      "lr_schedule": "constant",
+      "n_collocation": 10000,
+      "cap": 40000,
+      "runs_per_split": 30,
+      "seed_start": 850000
+    }
+  },
+  "thresholds": [0.005, 0.01, 0.02, 0.05],
+  "burgers_policy_budgets": [10000, 20000, 40000]
+}
