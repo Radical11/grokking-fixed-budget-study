@@ -11,7 +11,7 @@ UTC. "Public" means pushed to this repository.
 | C. Difficulty sweep | [PINN_SWEEP.md](PINN_SWEEP.md) | 11 Dec | 11 Dec, 12:29 | No | Exploratory |
 | D. Second sweep | [PINN_SWEEP2.md](PINN_SWEEP2.md) | 12 Dec, after C | 12 Dec, 06:14 | No | Exploratory |
 | E. Observable error, pilot and point-set checks | [PINN_OBSERVABLE.md](PINN_OBSERVABLE.md) and module headers | 13 to 15 Dec | no new runs | No | Exploratory, existing data |
-| F. Self-adaptive loss weights | [PINN_ADAPTIVE.md](PINN_ADAPTIVE.md) | 31 Dec | not started | Only if this page is public first | 4 confirmatory contrasts; the rest exploratory |
+| F. Self-adaptive loss weights | [PINN_ADAPTIVE.md](PINN_ADAPTIVE.md) | 31 Dec, fixed 1 Jan 2027 | not started when this was pushed | **Yes**, this commit | 4 confirmatory contrasts; the rest exploratory |
 
 **What the evidence supports**
 

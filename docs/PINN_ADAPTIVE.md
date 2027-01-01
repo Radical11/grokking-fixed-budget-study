@@ -1,8 +1,7 @@
-# Self-adaptive loss weights on two equations (specified 31 Dec 2026)
+# Self-adaptive loss weights on two equations (specified 31 Dec 2026, fixed 1 Jan 2027)
 
-**Status: draft protocol. No run listed here has been started.** The team should check the predictions,
-change any it disagrees with, and commit this file with the code before starting the runs. After that
-commit only the "Results" section may be added to; any other change is dated and explained.
+**Status: fixed on 1 Jan 2027, before any run listed here was started.** From this commit on, only the
+"Results" section may be added to; any other change is dated and explained.
 
 Settings: `configs/pinn_adaptive.json`. Training: `pinn/ensemble.py`, `pinn/sweep.py`. Analysis:
 `pinn/adaptive_analysis.py`. Tests: `tests/test_adaptive.py`. Data: `$PINN_DATA/adaptive`.
@@ -172,8 +171,8 @@ The verdicts are read separately for each equation, first match counts:
 ## Predictions
 
 Written before any self-adaptive training was seen, and not changed since. The method (boundary weights) and
-the test were changed afterwards, as described above and below. The development checks have been seen, so the
-team should confirm or change these predictions before committing them.
+the test were changed afterwards, as described above and below. The team kept these predictions on 1 Jan 2027,
+after the development checks had been seen.
 
 1. Control: one run wins on advection and restarts win on reaction.
 2. Advection, primary arm: rising hazard, and one run wins or both policies tie at the ceiling.
