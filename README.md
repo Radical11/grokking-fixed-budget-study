@@ -1,5 +1,7 @@
 # Grokking under a fixed budget
 
+> **About the name.** This repository began as a study of *grokking* (delayed generalization) under a fixed training budget. It now also holds a second study that asks the same question of physics-informed neural networks (PINNs): one long run, or several short restarts? The PINN study is on the [`pinn-study`](https://github.com/Radical11/grokking-fixed-budget-study/tree/pinn-study) branch, in `pinn/`, `configs/pinn_*.json` and `docs/PINN_*.md`. The name is kept so that existing links still work.
+
 **Question:** with the same total number of training steps, is one long run more likely to generalize than several independent shorter runs?
 
 This public research snapshot contains the implementation, recorded experiments, statistical analysis and submission materials for a BAMAT207 Probability and Statistics project. The dataset is generated in Python: all 961 ordered pairs for `(a + b) mod 31`.
@@ -61,3 +63,7 @@ flowchart LR
 The follow-up has 90 calibration observations (20 reused), 540 fresh validation attempts, 1,330 new training runs and 7.5 million logical updates. The earlier 120-run setting study remains available as supporting exploratory evidence. Unfinished learning times remain unknown; capped times are identified separately.
 
 This is a public snapshot released on 22 October 2026, not a claim that its initial public commit predates the experiments. Original delivery records are retained; [provenance](PROVENANCE.md) explains their scope. No dashboard or model-serving deployment is required.
+
+## Licence
+
+Code is under the [MIT licence](LICENSE). Data, documents and figures are under [CC BY 4.0](LICENSE-CONTENT.md). Files from other people keep their own licences.
